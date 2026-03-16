@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "drf_spectacular",
     "rest_framework",
     "characters",
 ]
@@ -119,3 +120,12 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 RICK_AND_MORTY_API_CHARACTERS_URL = "https://rickandmortyapi.com/api/character"
+
+REST_FRAMEWORK = {"DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema"}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Rick&Morty World Characters API",
+    "DESCRIPTION": "A simple API for getting a random character og the Rick&Morty world.",
+    "VERSION": "1.0.0.",
+    "SERVE_INCLUDE_SCHEMA": "False",
+}
