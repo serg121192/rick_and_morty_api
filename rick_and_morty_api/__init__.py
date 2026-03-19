@@ -1,0 +1,4 @@
+from rick_and_morty_api.celery import celery_app
+
+
+__all__ = ("celery_app",)
