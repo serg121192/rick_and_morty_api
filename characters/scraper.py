@@ -2,7 +2,7 @@ import time
 
 import requests
 from django.conf import settings
-from django.core.exceptions import ValidationError
+from django.db.utils import IntegrityError
 
 from characters.models import Character
 
@@ -33,10 +33,11 @@ def scrape_characters() -> list[Character]:
 
 
 def save_characters(characters: list[Character]) -> None:
-    try:
-        Character.objects.bulk_create(characters)
-    except Exception as e:
-        raise ValidationError(f"Character save error: {e}") from e
+    for character in characters:
+        try:
+            character.save()
+        except IntegrityError:
+            print(f"Character with 'api_id': {character.api_id} already exists in DB!")
 
 
 def sync_characters_with_api() -> None:
